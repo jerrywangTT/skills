@@ -150,7 +150,11 @@ How:
 2. Group along K (transposed tiles), so each 16-value group sits inside one 32-value MXFP4 block. See trick 1 of gptq-rounding-matched-exponents.
 3. Split each group into `small` and `big`. Assert `small + big == v` and that each part is on its grid.
 4. Store `small` as bfloat4_b and `big` as bfloat2_b tiles. Each part gets its own shared exponent; an all-zero `big` group is fine.
-5. In the matmul, accumulate both parts into the same FP32 accumulator: first all bfp4 tiles of a column, then all bfp2 tiles. Do not interleave formats: each format switch makes the tile unpacker reconfigure and stall. gpt-oss does this in its own streaming matmul kernel, not in `ttnn.matmul`. If your stack has no kernel that reads bfloat2_b tiles, use bfloat8_b as the high copy instead. It is also exact for MXFP4 along K, at 17 instead of 14 bytes per 16 values.
+5. In the matmul, accumulate both parts into the same FP32 accumulator: first all bfp4 tiles of a column, then all bfp2 tiles. Do not interleave formats: each format switch makes the tile unpacker reconfigure and stall. This needs a matmul kernel that reads both formats into one accumulator. gpt-oss has one; reuse it rather than writing your own:
+   - `tt/fused_decode/kernels/stream_expert_split_reader.cpp` streams each column's [bfp4][bfp2] tiles (plus the rounded copy for low-precision ranks);
+   - `stream_matmul_split_compute.cpp` and `stream_gate_up_compute.cpp` run two compressed `custom_mm` calls per column into the same FP32 accumulator: bfp4 tiles, then bfp2 tiles. Per-tile metadata gives each tile's format;
+   - `mxfp4_split.py pack_columns` builds the byte stream and metadata.
+   Port these to your model's expert layout. Do not fall back to bfloat8_b: the split exists to hold MXFP4 exactly in 14 bytes per 16 values instead of bfloat8_b's 17.
 6. For rank-r layers, the low-precision experts read a separate GPTQ-rounded bfp4 copy instead of `small`.
 
 The split is 14 bytes per 16 values, against 17 for bfloat8_b (18% less) and exact.
