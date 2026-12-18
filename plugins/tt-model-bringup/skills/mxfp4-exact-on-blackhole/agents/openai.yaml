@@ -1,0 +1,7 @@
+interface:
+  display_name: "MXFP4 Exact On Blackhole"
+  short_description: "Hold MXFP4 weights exactly with a bfp4 + bfp2 split"
+  default_prompt: "Use $mxfp4-exact-on-blackhole to decide where this MXFP4 model needs exact weights on Blackhole and verify the split is exact."
+
+policy:
+  allow_implicit_invocation: true

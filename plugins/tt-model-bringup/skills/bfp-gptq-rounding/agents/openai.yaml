@@ -1,0 +1,7 @@
+interface:
+  display_name: "BFP GPTQ Rounding"
+  short_description: "GPTQ-round weights onto bfloat8_b / bfloat4_b grids"
+  default_prompt: "Use $bfp-gptq-rounding to GPTQ-round this model's weights onto its device block-float grid and check the gain against plain conversion."
+
+policy:
+  allow_implicit_invocation: true
