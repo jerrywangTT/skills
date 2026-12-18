@@ -43,7 +43,7 @@ Calibration: 180,224 tokens in 4,096-token chunks, mostly gpt-oss-20b's own AIME
 | bf4 experts, N-grouped GPTQ, 180K tokens | expert output error gate\|up / down | 11.2% / 9.5% | 6.1% / 5.8% | `gptq_experts.py` docstring |
 | same | top-1 vs FP32 | 90.0% | 94.1% | same |
 | same | effective temperature | 1.10 | 1.008 | same |
-| bf8 experts (for comparison) | top-1 vs FP32, decode speed | | 96.5%, 22% slower | same |
+| bf8 experts (for comparison) | top-1 vs FP32, decode speed | | 96.5%, 22–23% slower | same |
 | K-grouped vs N-grouped bf4 pack of K-grouped values | values re-rounded | 23.2% (normal) | 0 (transposed) | gpt-oss work notes, not on main |
 | same | op PCC | 0.9909 | 0.99978 | gpt-oss work notes, not on main |
 | bf8 dense GPTQ, prefill gate | v4 KL (9,216 positions) | 0.0985 | 0.1001 (worse) | gpt-oss work notes |
@@ -53,4 +53,4 @@ Calibration: 180,224 tokens in 4,096-token chunks, mostly gpt-oss-20b's own AIME
 Caveats:
 - The expert-error, top-1 and temperature numbers are stated for the **N-grouped** tool. No K-grouped (released) equivalents are written in code on main.
 - End-to-end AIME gains mix GPTQ with other fixes (norms, residual dtype, RoPE, grader change). Do not attribute them to GPTQ alone.
-- Exact-MXFP4 top-1 experts on 8 layers (`GPT_OSS_DECODE_SPLIT_RANKS`) run next to GPTQ in the release. That is the mxfp4-exact-on-blackhole skill, not GPTQ.
+- Exact-MXFP4 top-1 experts on 8 layers (`GPT_OSS_DECODE_SPLIT_RANKS`) run next to GPTQ in the release. That is the selective-precision-moe skill, not GPTQ.

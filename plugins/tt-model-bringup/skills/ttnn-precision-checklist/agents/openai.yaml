@@ -1,7 +1,0 @@
-interface:
-  display_name: "TTNN Precision Checklist"
-  short_description: "Known ttnn numerics traps with symptom, cause and fix"
-  default_prompt: "Use $ttnn-precision-checklist to check this ttnn change or port for known numerics traps before measuring accuracy."
-
-policy:
-  allow_implicit_invocation: true

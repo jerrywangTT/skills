@@ -1,7 +1,0 @@
-interface:
-  display_name: "Accuracy Evals Release Gate"
-  short_description: "Run, read and gate release accuracy evals"
-  default_prompt: "Use $accuracy-evals-release-gate to run this model's release accuracy evals with settings that match the reference, decide whether it passes its gate, and report the results with provenance."
-
-policy:
-  allow_implicit_invocation: true

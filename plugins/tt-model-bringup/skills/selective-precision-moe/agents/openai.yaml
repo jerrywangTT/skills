@@ -1,0 +1,7 @@
+interface:
+  display_name: "Selective Precision For MoE"
+  short_description: "Higher precision only for top experts on the layers that matter"
+  default_prompt: "Use $selective-precision-moe to choose which experts and layers of this MoE model get higher precision, using router-share, leave-one-layer-out and quarter-block sweeps, and measure accuracy and decode speed."
+
+policy:
+  allow_implicit_invocation: true

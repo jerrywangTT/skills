@@ -1,0 +1,7 @@
+interface:
+  display_name: "GPTQ Rounding With Matched Exponents"
+  short_description: "Free accuracy for bfp4 / bfp8 weights: matched exponent groups and GPTQ"
+  default_prompt: "Use $gptq-rounding-matched-exponents to store this model's block-float weights with exponent groups along the checkpoint's own quantization axis, GPTQ-round them onto that grid, and verify the device keeps them unchanged at the same speed."
+
+policy:
+  allow_implicit_invocation: true

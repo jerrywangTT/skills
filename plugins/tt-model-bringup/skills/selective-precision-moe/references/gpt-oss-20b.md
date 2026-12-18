@@ -46,7 +46,7 @@ A set environment variable (even "") overrides one switch.
 |---|---|---|
 | Normal (N-grouped) bfp4 pack | re-rounds 23.2% of expert values; op PCC 0.9909 | vs transposed: 0 changed, PCC 0.99978 |
 | Plain bf4 experts (code comment) | rounds ~20% of values, 12.8% relative error on layer 10 down weights | config.py |
-| GPTQ rounded part | expert output error 11.2% / 9.5% -> 6.1% / 5.8%; top-1 vs FP32 90.0 -> 94.1%; effective temperature 1.103 -> 1.008 | gate\|up / down |
+| GPTQ rounded part | expert output error 11.2% / 9.5% -> 6.1% / 5.8%; top-1 vs FP32 90.0 -> 94.1%; effective temperature 1.10 -> 1.008 (N-grouped GPTQ tool) | gate\|up / down |
 | Router weight share by rank | ~35 / 27 / 21 / 17% | 4,000 tokens x 24 layers (from the skill brief; the script was never pushed) |
 | Layer set 15, 17, 19, 20, 22, 23 | log-prob gap to FP32 0.0317 vs 0.0330 with none | one 1,208-token trace, hand-picked shortlist |
 | Layers 0, 1 | added in #67199 | decode effect alone not measured |

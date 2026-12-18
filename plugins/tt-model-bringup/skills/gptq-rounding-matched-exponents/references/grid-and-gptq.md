@@ -28,7 +28,7 @@ An all-zero block stays zero. The functions guard it with `torch.where(m > 0, ..
 
 ### Generalizing the functions
 
-The bf4 and bf8 functions differ only in `MAG` (7 / 127) and the exponent offset (2 / 6). A K-grouped bf8 variant is `k_grouped_rne` with `MAG = 127` and offset 6. That variant is not on main and was not run here. Test it with the host round trip in SKILL.md step 9 before you use it.
+The bf4 and bf8 functions differ only in `MAG` (7 / 127) and the exponent offset (2 / 6). A K-grouped bf8 variant is `k_grouped_rne` with `MAG = 127` and offset 6. That variant is not on main and was not run here. Test it with the host round trip in SKILL.md (trick 1, step 5) before you use it.
 
 ## 2. Which layout groups which axis
 

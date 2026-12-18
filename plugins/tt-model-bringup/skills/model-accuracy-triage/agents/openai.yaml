@@ -1,7 +1,0 @@
-interface:
-  display_name: "Model Accuracy Triage"
-  short_description: "Find where a TT model loses accuracy and gate regressions"
-  default_prompt: "Use $model-accuracy-triage to find which layers, ops or weights cost this model accuracy versus its reference, and set up a regression gate."
-
-policy:
-  allow_implicit_invocation: true
